@@ -2,6 +2,8 @@
 <html>
 <head>
   <meta charset="utf-8">
+<!-- Temporary: keep plagiarism crawlers from indexing this page until the paper is on IEEE Xplore -->
+<meta name="robots" content="noindex, noarchive">
 <meta name="description" content="Leveraging Temporal Distribution Shifts for Rice Disease Detection. A cross-year benchmark on Bangladeshi rice field images: train on 2021-2025, test only on held-out 2026, across ResNet50, EfficientNet-B0, DenseNet121 and DINOv2 under full and partial fine-tuning, with 10 seeds and seed-matched paired hypothesis tests.">
 <meta property="og:title" content="Leveraging Temporal Distribution Shifts for Rice Disease Detection"/>
 <meta property="og:description" content="Across all eight model/strategy configurations, future-year macro-F1 falls 43.91 points below same-period validation and less than half of validation performance is retained."/>
@@ -79,17 +81,7 @@
 
                   <div class="column has-text-centered">
                     <div class="publication-links">
-                      <!-- Paper PDF -->
- <span class="link-block">
-  <a href="static/paper/paper.pdf"
-     target="_blank"
-     class="external-link button is-normal is-rounded is-dark">
-    <span class="icon">
-      <i class="fas fa-file-pdf"></i>
-    </span>
-    <span>Paper</span>
-  </a>
-</span>
+                      
 
       <!-- IEEE Xplore -->
       <!-- TODO: point href at the IEEE Xplore record once it is indexed -->
@@ -144,7 +136,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Rice diseases threaten agricultural yield and food security in Bangladesh. Most automated detection studies train and test on images from a single time period, so temporal generalization goes unmeasured. We evaluate deep learning models trained on Bangladeshi rice field images from 2021 to 2025 and tested only on held-out 2026 data. Four architectures were compared under full and partial transfer learning: ResNet50, EfficientNet-B0, DenseNet121, and DINOv2. Two claims were specified before testing and assessed with seed-matched paired tests, assumption checks, Holm correction, effect sizes, and confidence intervals. The shift is visible in the images themselves, which lose <b>52.06%</b> of their structural similarity across the partition boundary against a <b>9.29%</b> within-partition control. Over 10 seeds, future-year macro-F1 fell below validation macro-F1 in all eight model/strategy configurations (Holm-adjusted <i>p</i>&nbsp;&lt;&nbsp;3&times;10<sup>&minus;13</sup>). The mean generalization gap was <b>43.91 macro-F1 points</b> (95% CI: 39.42&ndash;48.39) and mean retention only <b>48.28%</b>. Fine-tuning strategy mattered as well, but its effect depended on the architecture. Full fine-tuning was better for the three CNNs and partial fine-tuning for DINOv2, a heterogeneity that was itself significant (Friedman &chi;<sup>2</sup>&nbsp;=&nbsp;28.08, <i>p</i>&nbsp;=&nbsp;3.49&times;10<sup>&minus;6</sup>) and echoed in how far each backbone's attention was reorganized. DINOv2 with partial fine-tuning gave the best future-year macro-F1 even though it did not attain the best validation score.
+            Does a rice-disease classifier that scores well this season still work next season? We ask this on Bangladeshi field images by training four backbones (ResNet50, DenseNet121, EfficientNet-B0, DINOv2 ViT-S/14) on 2021&ndash;2025 data and scoring them only on a held-out 2026 partition, under both full and head-only fine-tuning, with 10 seeds per setting and pre-registered paired tests. The answer is no: every configuration loses more than half of its validation macro-F1 on the future year (mean gap <b>43.9 points</b>, retention <b>48.3%</b>), the year boundary is visible in the raw pixels (SSIM drops <b>52%</b> versus a <b>9%</b> within-year control), and which fine-tuning strategy is best flips between the CNNs and the transformer. The most robust model &mdash; DINOv2 with a frozen backbone &mdash; is not the one that validation would have picked.
           </p>
         </div>
       </div>
@@ -189,10 +181,10 @@
         <h2 class="title is-3">Contributions</h2>
         <div class="content has-text-left">
           <ol>
-            <li><b>A temporal evaluation framework for rice disease detection</b> &mdash; chronologically separated training (2021&ndash;2025) and future-year testing (2026), so that distribution shift is measured rather than assumed away by random splitting.</li>
-            <li><b>Four pretrained architectures under two transfer strategies</b> &mdash; ResNet50, DenseNet121, EfficientNet-B0, and DINOv2 ViT-S/14 under full and partial fine-tuning, quantifying both the input-level shift and the cross-year performance loss.</li>
-            <li><b>The first cross-year study on multi-year Bangladeshi field data</b> &mdash; to the best of our knowledge, no prior work investigates temporal generalization for rice disease recognition on Bangladeshi multi-year corpora.</li>
-            <li><b>A seed-matched statistical protocol</b> &mdash; pre-specified claims, paired hypothesis tests with assumption checks, effect sizes, confidence intervals, and Holm multiplicity correction, showing that the optimal fine-tuning strategy is architecture-dependent rather than universal.</li>
+            <li><b>Time-split evaluation.</b> Train on 2021&ndash;2025, test only on 2026, so year-to-year shift is measured instead of hidden by a random split.</li>
+            <li><b>Four backbones &times; two transfer regimes.</b> CNNs and a self-supervised ViT, each with full and head-only fine-tuning, scored on both the pixel-level shift and the future-year loss.</li>
+            <li><b>First multi-year Bangladeshi rice benchmark of this kind</b>, to our knowledge.</li>
+            <li><b>Seed-matched statistics.</b> 10 seeds per setting, paired tests with assumption checks, effect sizes, CIs and Holm correction &mdash; which is what reveals that the best fine-tuning strategy depends on the backbone.</li>
           </ol>
         </div>
       </div>
@@ -234,7 +226,7 @@
             </table>
           </div>
           <p class="description has-text-centered">
-            Year-wise distribution of the merged corpus. Ten publicly available Bangladesh-focused collections from Kaggle and Mendeley Data were combined, reviewed by hand, and reduced to the four classes with enough multi-year coverage: <b>rice blast</b>, <b>brown spot</b>, <b>rice tungro</b>, and <b>healthy</b>. Coverage is uneven &mdash; 2021 contributes no healthy images and 2022&ndash;2023 no tungro &mdash; so those years contribute only to the classes they cover; the imbalance is handled with class-weighted loss and augmentation. The historical pool is split 85/15 with stratification, and the 2026 test set is drawn by stratified sampling at 1,000 images per class for a balanced 4,000-image evaluation.
+            Year-wise make-up of the merged corpus: ten public Bangladesh rice collections (Kaggle, Mendeley Data), hand-checked and mapped onto the four classes with enough multi-year coverage &mdash; <b>rice blast</b>, <b>brown spot</b>, <b>rice tungro</b>, <b>healthy</b>. Some year/class cells are empty (no healthy in 2021, no tungro in 2022&ndash;2023); weighting and augmentation compensate. 2021&ndash;2025 is split 85/15 for train/val; the 2026 test set is a balanced 1,000-per-class sample (4,000 images).
           </p>
         </div>
       </div>
@@ -255,7 +247,7 @@
             <img src="static/images/method.png" alt="Methodology overview: preprocessing pipeline, the four model architectures, and the full versus partial fine-tuning strategies evaluated across the historical 2021-2025 and future-year 2026 partitions" style="width: 88%; height: auto;">
           </div>
           <p class="description">
-            Every image passes through the same preprocessing: EXIF orientation correction, RGB conversion, edge-preserving bilateral denoising, CLAHE contrast enhancement on the L-channel in LAB space, a center crop that keeps the leaf region, and resizing to 224&nbsp;&times;&nbsp;224. Training adds mild augmentation (flip, rotation, colour jitter, affine); validation and test images receive none, so their evaluation is deterministic. Each backbone starts from ImageNet-pretrained or self-supervised weights with the classification head replaced for four classes. <b>Full</b> fine-tuning updates all parameters at LR&nbsp;10<sup>&minus;4</sup>; <b>partial</b> fine-tuning freezes the backbone and trains only the head at LR&nbsp;10<sup>&minus;3</sup>. AdamW, cosine annealing, class-weighted cross-entropy with label smoothing 0.1, early stopping on validation macro-F1. Four architectures &times; two strategies &times; 10 seeds = <b>80 runs</b> under identical partitions, preprocessing, and evaluation settings.
+            Identical preprocessing for every image (orientation fix, bilateral denoise, CLAHE, leaf-centred crop, 224&nbsp;px), light augmentation for training only. Each backbone is initialised from pretrained weights with a fresh 4-way head; <b>full</b> fine-tuning updates everything, <b>partial</b> fine-tuning trains only the head. AdamW with cosine schedule, class-weighted cross-entropy, early stopping on validation macro-F1. 4 architectures &times; 2 regimes &times; 10 seeds = 80 runs, all on the same partitions. Full hyperparameters are in the code repository.
           </p>
         </div>
       </div>
