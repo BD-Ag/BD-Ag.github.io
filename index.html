@@ -1,280 +1,151 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-<!-- Temporary: keep plagiarism crawlers from indexing this page until the paper is on IEEE Xplore -->
-<meta name="robots" content="noindex, noarchive">
-<meta name="description" content="Project page: cross-year evaluation of rice-disease classifiers on Bangladeshi field images (train 2021-2025, test 2026).">
-<meta property="og:title" content="Leveraging Temporal Distribution Shifts for Rice Disease Detection"/>
-<meta property="og:description" content="Cross-year evaluation of rice-disease classifiers: train on 2021-2025 images, test on 2026."/>
-<meta property="og:image" content="static/images/overview.png" />
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta name="twitter:title" content="Leveraging Temporal Distribution Shifts for Rice Disease Detection">
-<meta name="twitter:description" content="Cross-year evaluation of rice-disease classifiers: train on 2021-2025 images, test on 2026.">
-<meta name="twitter:image" content="static/images/overview.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leveraging Temporal Distribution Shifts for Rice Disease Detection</title>
+<meta name="description" content="Rice-disease classifiers trained on Bangladeshi field images from 2021 to 2025 and tested on images from 2026. Published at IEEE COMPAS 2026.">
+<link rel="canonical" href="https://bd-ag.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bd-ag.github.io/">
+<meta property="og:title" content="Leveraging Temporal Distribution Shifts for Rice Disease Detection">
+<meta property="og:description" content="Eight rice-disease models lose 43.91 macro-F1 points on average when they are tested on images from a later year.">
+<meta property="og:image" content="https://bd-ag.github.io/static/images/web/overview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- TODO: once this page is deployed, add <link rel="canonical">, og:url, and
-     citation_pdf_url / citation_abstract_html_url with the live absolute URLs. -->
-
-<!-- Google Scholar / citation metadata -->
 <meta name="citation_title" content="Leveraging Temporal Distribution Shifts for Rice Disease Detection">
-<meta name="citation_author" content="Islam, Md. Radoan">
+<meta name="citation_author" content="Islam, Md Radoan">
 <meta name="citation_author" content="Chakraborty, Sayantan">
 <meta name="citation_author" content="Bhattacharjee, Ushashi">
 <meta name="citation_author" content="Roy, Tirtho">
-<meta name="citation_publication_date" content="2026">
-<meta name="citation_conference_title" content="3rd IEEE International Conference on Computing, Applications and Systems">
-  <title>Leveraging Temporal Distribution Shifts for Rice Disease Detection</title>
-  <link rel="icon" type="image/x-icon" href="static/images/overview.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+<meta name="citation_publication_date" content="2026/10">
+<meta name="citation_conference_title" content="2026 IEEE 3rd International Conference on Computing, Applications and Systems (COMPAS)">
+<meta name="citation_doi" content="10.1109/COMPAS72317.2026.11834047">
+<meta name="citation_firstpage" content="1">
+<meta name="citation_lastpage" content="6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+<link rel="stylesheet" href="static/css/rice.css">
+<script defer src="static/js/rice.js"></script>
 </head>
 <body>
-
-
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Leveraging Temporal Distribution Shifts for Rice Disease Detection</h1>
-            <div class="is-size-5 publication-authors">
-              <div class="author-list">
-                <span class="author-block">
-                  <a href="https://github.com/radoan11103" target="_blank"><b>Md. Radoan Islam</b></a><sup style="color:#1f77b4;">1,&#42;</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://sayantan1416.github.io/" target="_blank"><b>Sayantan Chakraborty</b></a><sup style="color:#1f77b4;">2,&#42;</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank">Ushashi Bhattacharjee</a><sup>3</sup>,
-                </span>
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank"><b>Tirtho Roy</b></a><sup style="color:#1f77b4;">3,&dagger;</sup>
-                </span>
-              </div>
-
-              <div class="is-size-5 publication-authors">
-                <p><sup>1</sup> Patuakhali Science and Technology University, Bangladesh</p>
-                <p><sup>2</sup> University of Dhaka, Bangladesh</p>
-                <p><sup>3</sup> Iowa State University, USA</p>
-                <p class="eql-cntrb"><i><sup style="color:#1f77b4;">&#42;</sup>These authors contributed equally</i></p>
-                <p><i><sup style="color:#1f77b4;">&dagger;</sup>Corresponding author: <a href="mailto:tirtho@iastate.edu">tirtho@iastate.edu</a></i></p>
-                <p class="venue-accepted"><span class="tag-accepted">Accepted</span> <a href="https://www.compasconf.org/" target="_blank">3rd IEEE International Conference on Computing, Applications and Systems 2026</a> &mdash; IEEE Xplore</p>
-              </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                      
-
-      <!-- IEEE Xplore -->
-      <!-- TODO: point href at the IEEE Xplore record once it is indexed -->
-      <span class="link-block">
-          <a href="#" target="_blank"
-              class="external-link button is-normal is-rounded is-dark">
-              <span class="icon">
-                  <i class="ai ai-ieee"></i>
-              </span>
-              <span>IEEE Xplore (soon)</span>
-          </a>
-      </span>
-
-      <!-- Code -->
-      <span class="link-block">
-          <a href="https://github.com/radoan11103/rice-disease-recognition" target="_blank"
-              class="external-link button is-normal is-rounded is-dark">
-              <span class="icon">
-                  <i class="fab fa-github"></i>
-              </span>
-              <span>Code</span>
-          </a>
-      </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<header class="hero"><div class="wrap">
+  <span class="tag">Published on IEEE Xplore</span>
+  <h1>Leveraging Temporal Distribution Shifts for Rice Disease Detection</h1>
+  <div class="authors">
+    <a href="https://github.com/radoan11103">Md. Radoan Islam</a><sup>1,*</sup>,
+    <a href="https://sayantan1416.github.io/">Sayantan Chakraborty</a><sup>2,*</sup>,
+    <a href="https://www.linkedin.com/in/ushashi-bhattacharjee/">Ushashi Bhattacharjee</a><sup>3</sup>,
+    <a href="https://www.linkedin.com/in/tirtho-roy-apon/">Tirtho Roy</a><sup>3,†</sup>
   </div>
+  <p class="affil"><span><sup>1</sup> Patuakhali Science and Technology University</span><span><sup>2</sup> University of Dhaka</span><span><sup>3</sup> Iowa State University</span><br>
+  <span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding author: <a href="mailto:tirtho@iastate.edu">tirtho@iastate.edu</a></span></p>
+  <p class="affil">2026 IEEE 3rd International Conference on Computing, Applications and Systems (COMPAS), pp. 1–6</p>
+  <div class="btns">
+    <a class="btn main" href="https://doi.org/10.1109/COMPAS72317.2026.11834047">Read the Paper</a>
+    <a class="btn" href="https://github.com/radoan11103/rice-disease-recognition">Code</a>
+    <a class="btn" href="#try">Try It</a>
+    <a class="btn" href="#cite">Cite</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>Does a Rice-Disease Model Still Work Next Year?</h2>
+  <p>Rice feeds over 160 million people in Bangladesh, and disease is a leading cause of lost income for small farms. Most models that identify rice disease from photographs are trained and tested on images from the same period. We train eight models on images released from 2021 to 2025 and test them only on images released in 2026.</p>
+  <img src="static/images/web/overview.jpg" width="1693" height="929" alt="Evaluation framework: images from 2021 to 2025 are used for training and validation, and images from 2026 are used only for testing">
+  <p class="note">The evaluation keeps 2026 images out of training and model selection. Figure from the paper, © 2026 IEEE.</p>
 </section>
 
-<!-- Teaser image -->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-       <h2 class="title is-3 has-text-centered">The cross-year evaluation framework</h2>
-      <img src="static/images/overview.png" alt="Cross-year evaluation framework: rice disease images published 2021 to 2025 form the training and validation pool, models are trained under full and partial fine-tuning, and evaluation happens only on a held-out 2026 partition">
-      <h2 class="subtitle has-text-centered">
-      Train on rice-leaf images released 2021&ndash;2025, test only on 2026. Accepted at the 3rd IEEE International Conference on Computing, Applications and Systems (2026); full paper on IEEE Xplore after the conference.
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End teaser image -->
+<div class="stats">
+  <div class="stat"><b>43.91</b><span>Macro-F1 points lost in 2026, on average</span></div>
+  <div class="stat"><b>48.28%</b><span>Validation score kept in 2026, on average</span></div>
+  <div class="stat"><b>7 of 8</b><span>Models that lose more than half of their score</span></div>
+  <div class="stat"><b>80 runs</b><span>Eight settings, ten random seeds each</span></div>
+</div>
 
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">In one paragraph</h2>
-        <div class="content has-text-justified">
-          <p>
-            Does a rice-disease classifier that looks good this season still work next season? We check by holding out an entire year: four backbones (three CNNs and DINOv2), each with the backbone frozen or unfrozen, ten seeds each, trained on 2021&ndash;2025 and scored on 2026. Every setting loses more than half of its validation score on the new year, the loss is visible in the pixels themselves, and the fine-tuning choice that works best flips between the CNNs and the transformer. Numbers, tables, and code are in the paper and the repository below.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="try">
+  <h2>Choose a Model for 2026</h2>
+  <p>Suppose you must select one model before the 2026 images arrive. Macro-F1 is the average F1 score over the four classes, on a scale from 0 to 100.</p>
+  <div class="cards" id="cards"></div>
+  <p class="msg" id="msg" role="status"></p>
+  <button class="btn" id="again" type="button">Start Again</button>
 </section>
 
+<section>
+  <h2>Every Model Scores Lower in 2026</h2>
+  <p>Each line connects the validation score of a model to its score on 2026 images. Point to a row, or move to it with the Tab key, for the full values.</p>
+  <div class="seg" id="dumbctl">
+    <div data-k="reg"><em>Show</em><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="full" aria-pressed="false">All weights</button><button type="button" data-v="frozen" aria-pressed="false">Frozen</button></div>
+    <div data-k="sort"><em>Sort by</em><button type="button" data-v="v" aria-pressed="false">Validation</button><button type="button" data-v="t" aria-pressed="true">2026</button><button type="button" data-v="k" aria-pressed="false">Share kept</button></div>
+  </div>
+  <div class="legend"><span><i class="h"></i>Validation</span><span><i class="s"></i>2026</span><span><i style="background:var(--full)"></i>All weights trained</span><span><i style="background:var(--frozen)"></i>Backbone frozen</span></div>
+  <div class="chart" id="dumb"><div class="tip"></div></div>
+  <details><summary>Show the values as a table</summary><div class="scroll"><table><thead><tr><th>Setting</th><th>Validation</th><th>2026</th><th>Gap</th><th>Kept (%)</th></tr></thead><tbody id="tab2"></tbody></table></div><p class="note">Mean ± standard deviation of macro-F1 over ten seeds.</p></details>
+</section>
 
+<section>
+  <h2>The Best Training Choice Depends on the Model</h2>
+  <p>Training all weights improves the 2026 score of the three convolutional networks. DINOv2, a transformer pretrained without labels, scores higher when its backbone stays frozen.</p>
+  <div class="chart" id="reg"><div class="tip"></div></div>
+  <p class="note">Difference in 2026 macro-F1 points, all weights minus frozen, with 95% confidence intervals.</p>
+</section>
 
+<section>
+  <h2>The Images Themselves Change</h2>
+  <p>We compared pairs of images before training any model. Pairs that cross the boundary between 2025 and 2026 are much less alike than pairs from the same side.</p>
+  <div class="seg" id="simctl"><div data-k="s"><em>Measure</em><button type="button" data-v="SSIM" aria-pressed="true">Structure (SSIM)</button><button type="button" data-v="PSNR" aria-pressed="false">Pixels (PSNR)</button></div></div>
+  <div class="bars" id="sim"></div>
+  <p class="note" id="simnote" role="status"></p>
+</section>
 
+<section>
+  <h2>Which Disease Does the Model Miss?</h2>
+  <p>Choose the true class of an image to see how frozen DINOv2, the best model in 2026, labels it. The green bar is the correct answer.</p>
+  <div class="seg" id="cmctl"><div data-k="c"><em>True class</em><button type="button" data-v="0" aria-pressed="false">Brown spot</button><button type="button" data-v="1" aria-pressed="false">Healthy</button><button type="button" data-v="2" aria-pressed="true">Rice blast</button><button type="button" data-v="3" aria-pressed="false">Rice tungro</button></div></div>
+  <div class="bars" id="cm"></div>
+  <p class="note" id="cmnote" role="status"></p>
+</section>
 
+<section>
+  <h2>Where Does the Model Look?</h2>
+  <p>Grad-CAM maps mark the regions that influence a prediction, from blue (low) to red (high). Both leaves have rice blast.</p>
+  <div class="seg" id="leafctl">
+    <div data-k="leaf"><em>Leaf</em><button type="button" data-v="1" aria-pressed="true">First</button><button type="button" data-v="2" aria-pressed="false">Second</button></div>
+    <div data-k="view"><em>View</em><button type="button" data-v="input" aria-pressed="true">Photograph</button><button type="button" data-v="frozen" aria-pressed="false">Frozen</button><button type="button" data-v="full" aria-pressed="false">All weights</button></div>
+  </div>
+  <div class="leaf"><img id="leafimg" src="static/images/web/leaf1_input.jpg" width="385" height="384" alt="Input photograph, blast leaf 1 from 2026"><div role="status"><h3 id="leafname">Input photograph</h3><p class="verdict" id="leafv"></p><p id="leaft"></p><p class="note">Images from the paper, © 2026 IEEE.</p></div></div>
+</section>
 
-<!--BibTeX -->
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <p><i>Status: accepted for presentation at the 3rd IEEE International Conference on Computing, Applications and Systems 2026 (9&ndash;10 October 2026); inclusion in IEEE Xplore follows presentation. The BibTeX below will be updated with page numbers and the DOI once the Xplore record is published.</i></p>
-      <pre><code>@inproceedings{islam2026temporal,
+<section>
+  <h2>What the Results Do Not Show</h2>
+  <p>Most public datasets do not record when a photograph was taken, so we order images by the year of their release. The 2026 images also come from different sources, and the loss cannot be attributed to time alone. The best model recognizes few blast images and is not ready for use in the field. This work contributes an evaluation protocol that tests a model on a later year.</p>
+</section>
+
+<section id="cite">
+  <h2>Cite This Paper</h2>
+<pre id="bib">@inproceedings{islam2026temporal,
   title     = {Leveraging Temporal Distribution Shifts for Rice Disease Detection},
-  author    = {Islam, Md. Radoan and Chakraborty, Sayantan and
+  author    = {Islam, Md Radoan and Chakraborty, Sayantan and
                Bhattacharjee, Ushashi and Roy, Tirtho},
-  booktitle = {Proceedings of the 3rd IEEE International Conference on
-               Computing, Applications and Systems},
+  booktitle = {2026 IEEE 3rd International Conference on Computing,
+               Applications and Systems (COMPAS)},
+  pages     = {1--6},
   year      = {2026},
-  publisher = {IEEE}
-}</code></pre>
-  </div>
+  publisher = {IEEE},
+  doi       = {10.1109/COMPAS72317.2026.11834047}
+}</pre>
+  <button class="btn" id="copy" type="button">Copy BibTeX</button>
 </section>
 
-
-<!-- Team -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width has-text-centered">
-        <h2 class="title is-3">
-          <span class="dvima">Team</span>
-        </h2>
-        <div class="columns is-multiline is-centered">
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://github.com/radoan11103" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Radoan.png" alt="Md. Radoan Islam" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Md. Radoan Islam</span>
-            </a>
-            <p class="team-links">
-              <a href="https://github.com/radoan11103" target="_blank"
-                 aria-label="Md. Radoan Islam on GitHub" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-github"></i></span>
-              </a>
-            </p>
-            <p class="eql-cntrb"><i>Equal contribution</i></p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://sayantan1416.github.io/" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Sayantan.png" alt="Sayantan Chakraborty" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Sayantan Chakraborty</span>
-            </a>
-            <p class="team-links">
-              <a href="https://sayantan1416.github.io/" target="_blank"
-                 aria-label="Sayantan Chakraborty's homepage" style="border-bottom: none;">
-                <span class="icon"><i class="fas fa-globe"></i></span>
-              </a>
-              <a href="https://www.linkedin.com/in/sayantan-chakraborty-1416p/" target="_blank"
-                 aria-label="Sayantan Chakraborty on LinkedIn" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-linkedin"></i></span>
-              </a>
-              <a href="https://scholar.google.com/citations?user=QfxvioMAAAAJ&amp;hl=en" target="_blank"
-                 aria-label="Sayantan Chakraborty on Google Scholar" style="border-bottom: none;">
-                <span class="icon"><i class="ai ai-google-scholar"></i></span>
-              </a>
-            </p>
-            <p class="eql-cntrb"><i>Equal contribution</i></p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Ushashi.png" alt="Ushashi Bhattacharjee" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Ushashi Bhattacharjee</span>
-            </a>
-            <p class="team-links">
-              <a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank"
-                 aria-label="Ushashi Bhattacharjee on LinkedIn" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-linkedin"></i></span>
-              </a>
-              <a href="https://scholar.google.com/citations?user=nE0JzCEAAAAJ&amp;hl=en" target="_blank"
-                 aria-label="Ushashi Bhattacharjee on Google Scholar" style="border-bottom: none;">
-                <span class="icon"><i class="ai ai-google-scholar"></i></span>
-              </a>
-            </p>
-          </div>
-
-          <div class="column is-one-fifth has-text-centered video-column">
-            <a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank" style="border-bottom: none;">
-              <span class="image">
-                <img src="static/images/team/Tirtho.png" alt="Tirtho Roy" style="width: 90%; border-radius: 50%;" />
-              </span>
-              <span style="font-weight: bold;">Tirtho Roy</span>
-            </a>
-            <p class="team-links">
-              <a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank"
-                 aria-label="Tirtho Roy on LinkedIn" style="border-bottom: none;">
-                <span class="icon"><i class="fab fa-linkedin"></i></span>
-              </a>
-            </p>
-            <p class="eql-cntrb"><i>Corresponding author</i></p>
-          </div>
-
-        </div>
-      </div>
-    </div>
+<section>
+  <h2>Team</h2>
+  <div class="team">
+    <div><img loading="lazy" src="static/images/web/Radoan.jpg" width="118" height="118" alt="Md. Radoan Islam"><b>Md. Radoan Islam</b><small>Equal contribution</small><p><a href="https://github.com/radoan11103">GitHub</a></p></div>
+    <div><img loading="lazy" src="static/images/web/Sayantan.jpg" width="118" height="118" alt="Sayantan Chakraborty"><b>Sayantan Chakraborty</b><small>Equal contribution</small><p><a href="https://sayantan1416.github.io/">Website</a> · <a href="https://www.linkedin.com/in/sayantan-chakraborty-1416p/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=QfxvioMAAAAJ&amp;hl=en">Scholar</a></p></div>
+    <div><img loading="lazy" src="static/images/web/Ushashi.jpg" width="118" height="118" alt="Ushashi Bhattacharjee"><b>Ushashi Bhattacharjee</b><small>&nbsp;</small><p><a href="https://www.linkedin.com/in/ushashi-bhattacharjee/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=nE0JzCEAAAAJ&amp;hl=en">Scholar</a></p></div>
+    <div><img loading="lazy" src="static/images/web/Tirtho.jpg" width="118" height="118" alt="Tirtho Roy"><b>Tirtho Roy</b><small>Corresponding author</small><p><a href="https://www.linkedin.com/in/tirtho-roy-apon/">LinkedIn</a></p></div>
   </div>
 </section>
-<!-- End Team -->
-
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-  </body>
-  </html>
+</main>
+<footer class="wrap">The first version of this page used the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, adapted from <a href="https://nerfies.github.io">Nerfies</a>. Page source is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Paper figures are © 2026 IEEE.</footer>
+</body>
+</html>
