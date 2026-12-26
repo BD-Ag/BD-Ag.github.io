@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /static/paper/
+
+Sitemap: https://bd-ag.github.io/sitemap.xml
